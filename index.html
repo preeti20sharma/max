@@ -145,6 +145,74 @@
             max-height: 90vh;
             object-fit: contain;
         }
+        /* ========= Mobile Sticky Bottom CTA ========= */
+.mobile-cta {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  padding: 12px 12px;
+  z-index: 9999;
+  /* premium background */
+  background:#fff;
+  backdrop-filter: blur(12px);
+}
+
+/* buttons base */
+.mobile-cta .cta-btn {
+  flex: 1;
+  border: none;
+  cursor: pointer;
+
+  padding: 12px 10px;
+  border-radius: 14px;
+
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+
+  transition: 0.25s ease;
+}
+
+/* Brochure button */
+.mobile-cta .cta-brochure {
+  background:rgb(1, 23, 82); 
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Enquire button */
+.mobile-cta .cta-enquire {
+  background: #f75910; /* yellow */
+  color: #1a1a1a;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+/* hover effect */
+.mobile-cta .cta-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* click effect */
+.mobile-cta .cta-btn:active {
+  transform: scale(0.98);
+}
+
+/* show only on mobile */
+@media (min-width: 768px) {
+  .mobile-cta {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 80px;
+  }
+}
+
     </style>
 
     <!-- SweetAlert CDN -->
@@ -364,7 +432,7 @@
                     <p class="text-gray-700 text-md mb-6">3,751 – 4,213 sq.ft </p>
                     <div class="text-4xl font-serif font-bold text-brand-primary mb-8"> ₹ 10.3Cr* onwards<span
                             class="text-lg text-gray-400 font-normal">*</span></div>
-                    <button onclick="openEnquireModal('2 BHK Inquiry')"
+                    <button onclick="openEnquireModal('4 & 4.5 BHK Inquiry')"
                         class="w-full bg-brand-dark text-white py-3 rounded hover:bg-brand-primary transition duration-300 font-bold uppercase text-xs tracking-widest">Enquire
                         Now</button>
                 </div>
@@ -375,7 +443,7 @@
                     <h3 class="text-3xl font-serif font-bold text-white mb-2">Sky Villas (Penthouses)</h3>
                     <p class="text-gray-300 text-md mb-6">9,906 sq.ft</p>
                     <div class="text-4xl font-serif font-bold text-brand-primary mb-8 text-boost-shadow">₹ 27.2 Cr* onwards<span class="text-lg text-gray-400 font-normal">*</span></div>
-                    <button onclick="openEnquireModal('3 BHK Inquiry')"
+                    <button onclick="openEnquireModal('Sky Villas (Penthouses)')"
                         class="w-full bg-brand-primary text-white py-3 rounded hover:bg-white hover:text-brand-dark transition duration-300 font-bold uppercase text-xs tracking-widest">Enquire
                         Now</button>
                 </div>
@@ -390,7 +458,7 @@
                     <p class="text-gray-700 text-md mb-6">7,190 – 7,801 sq.ft</p>
                     <div class="text-4xl font-serif font-bold text-brand-primary mb-8">₹ 19.7 Cr* onwards<span
                             class="text-lg text-gray-400 font-normal">*</span></div>
-                    <button onclick="openEnquireModal('4 BHK Inquiry')"
+                    <button onclick="openEnquireModal('Duplex Townhouses')"
                         class="w-full bg-brand-dark text-white py-3 rounded hover:bg-brand-primary transition duration-300 font-bold uppercase text-xs tracking-widest">Enquire
                         Now</button>
                 </div> 
@@ -404,7 +472,7 @@
                     <p class="text-gray-700 text-md mb-6">6,366 sq.ft</p>
                     <div class="text-4xl font-serif font-bold text-brand-primary mb-8"> ₹ 17.5 Cr* onwards<span
                             class="text-lg text-gray-400 font-normal">*</span></div>
-                    <button onclick="openEnquireModal('4 BHK Inquiry')"
+                    <button onclick="openEnquireModal('Duplexes')"
                         class="w-full bg-brand-dark text-white py-3 rounded hover:bg-brand-primary transition duration-300 font-bold uppercase text-xs tracking-widest">Enquire
                         Now</button>
                 </div>
@@ -707,6 +775,16 @@
             </p>
         </div>
     </section>
+
+    <!-- mobile cta footer -->
+    <div class="mobile-cta d-block d-md-none" id="bottom-cta">
+        <button class="cta-btn cta-brochure"  onclick="openEnquireModal('Download Brochure')">
+            Download Brochure
+        </button>
+        <button class="cta-btn cta-enquire"  onclick="openEnquireModal('Enquiry Now')">
+            Enquire Now
+        </button>
+    </div>
 
     <!-- Footer -->
     <footer class="bg-brand-dark text-white pt-16 pb-8">
